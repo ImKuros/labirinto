@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labirinto Surpresa 💖</title>
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #fce4ec;
+  font-family: sans-serif;
+  flex-direction: column;
+}
+#maze {
+  display: grid;
+  grid-template-columns: repeat(10, 40px);
+  grid-template-rows: repeat(10, 40px);
+  gap: 2px;
+}
+.cell { width: 40px; height: 40px; background-color: #fff; border: 1px solid #ccc; }
+.wall { background-color: #f06292; }
+.player { background-color: #4caf50; }
+.exit { background-color: #ffeb3b; }
+#controls { margin-top: 10px; display: flex; flex-wrap: wrap; width: 140px; justify-content: center; }
+button { width: 40px; height: 40px; margin: 2px; font-size: 18px; border-radius: 5px; background-color: #d81b60; color: white; border: none; }
+#message { margin-top: 20px; font-size: 20px; color: #d81b60; display: none; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>Labirinto Surpresa 💖</h1>
+<div id="maze"></div>
+
+<div id="controls">
+  <button onclick="move(0,-1)">↑</button><br>
+  <button onclick="move(-1,0)">←</button>
+  <button onclick="move(1,0)">→</button><br>
+  <button onclick="move(0,1)">↓</button>
+</div>
+
+<div id="message">
+  Parabéns! 🎉<br>
+  Você ganhou um convite para o cinema! 🎬<br>
+  Dia: 06/11/2025
+</div>
+
+<script>
+const mazeElement = document.getElementById('maze');
+const messageElement = document.getElementById('message');
+
+const maze = [
+  [0,1,0,0,0,0,1,0,0,0],
+  [0,1,0,1,1,0,1,0,1,0],
+  [0,0,0,1,0,0,0,0,1,0],
+  [1,1,0,1,0,1,1,0,1,0],
+  [0,0,0,0,0,0,1,0,0,0],
+  [0,1,1,1,1,0,1,1,1,0],
+  [0,0,0,0,1,0,0,0,1,0],
+  [1,1,1,0,1,1,1,0,1,0],
+  [0,0,0,0,0,0,0,0,1,0],
+  [0,1,1,1,1,1,1,0,0,2]
+];
+
+let player = {x:0, y:0};
+
+function drawMaze() {
+  mazeElement.innerHTML = '';
+  for (let y=0; y<maze.length; y++) {
+    for (let x=0; x<maze[y].length; x++) {
+      const cell = document.createElement('div');
+      cell.classList.add('cell');
+      if(maze[y][x] === 1) cell.classList.add('wall');
+      if(maze[y][x] === 2) cell.classList.add('exit');
+      if(player.x === x && player.y === y) cell.classList.add('player');
+      mazeElement.appendChild(cell);
+    }
+  }
+}
+
+function move(dx, dy) {
+  const newX = player.x + dx;
+  const newY = player.y + dy;
+  if(newX < 0 || newX >= 10 || newY < 0 || newY >= 10) return;
+  if(maze[newY][newX] !== 1) {
+    player.x = newX;
+    player.y = newY;
+    drawMaze();
+    if(maze[newY][newX] === 2) {
+      messageElement.style.display = 'block';
+    }
+  }
+}
+
+drawMaze();
+</script>
+</body>
+</html>
